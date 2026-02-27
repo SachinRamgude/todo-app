@@ -9,18 +9,7 @@ import { Task } from '../models/task';
 export class TaskService {
 
   private tasks: Task[] = [
-    {
-      id: 1,
-      title: 'Learn Angular',
-      description: 'Practice To-Do App',
-      Status: 'Pending'
-    },
-    {
-      id: 2,
-      title: 'Build Project',
-      description: 'Assessment ToDo List',
-      Status: 'Completed'
-    }
+   
   ];
 
   constructor() {}

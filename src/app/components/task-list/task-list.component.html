@@ -1,50 +1,159 @@
+
 <div class="container mt-4">
-  <div class="card shadow-lg p-4">
-    
-    <h2 class="text-center text-primary mb-4">📋 Task List</h2>
 
-    <table class="table table-hover table-bordered text-center">
-      <thead class="table-dark">
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Description</th>
-          <th>Status</th>
-          <th class="actions-column">Actions</th>
-        </tr>
-      </thead>
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold">To-Do Task List</h2>
+    <button class="btn btn-primary" (click)="addTask()">+ Add Task</button>
+  </div>
 
-      <tbody>
-        <tr *ngFor="let task of tasks">
-          <td>{{ task.id }}</td>
-          <td>{{ task.title }}</td>
-          <td>{{ task.description }}</td>
+  <!-- Search Bar -->
+  <div class="mb-3">
+    <input
+      type="text"
+      class="form-control w-25"
+      placeholder="Search by title or assigned to..."
+      [(ngModel)]="searchText"
+      (input)="onSearch()">
+  </div>
 
-          <td>
-  <span class="badge bg-secondary">
-    Active
-  </span>
-</td>
+  <!-- Task Table -->
+  <div class="card shadow">
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Title</th>
+            <th>Assigned To</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Due Date</th>
+            <th width="150">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let task of filteredTasks">
+            <td>{{ task.title }}</td>
+            <td>{{ task.assignedTo }}</td>
 
-          <td>
-          <button class="btn btn-primary btn-sm me-2"
-        (click)="editTask(task.id)">
-  Edit
-</button>
+            <!-- Status Badge -->
+            <td>
+              <span
+                class="badge"
+                [ngClass]="{
+                  'bg-warning': task.status === 'Pending',
+                  'bg-success': task.status === 'Completed'
+                }">
+                {{ task.status }}
+              </span>
+            </td>
 
-<button class="btn btn-danger btn-sm"
-        (click)="deleteTask(task.id)">
-  Delete
-</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+            <!-- Priority Badge -->
+            <td>
+              <span
+                class="badge"
+                [ngClass]="{
+                  'bg-danger': task.priority === 'High',
+                  'bg-info': task.priority === 'Medium',
+                  'bg-secondary': task.priority === 'Low'
+                }">
+                {{ task.priority }}
+              </span>
+            </td>
 
-    <!-- Empty Message -->
-    <div *ngIf="tasks.length === 0" class="text-center text-muted">
-      No tasks available 🚫
+            <td>{{ task.dueDate }}</td>
+
+            <td>
+              <button class="btn btn-sm btn-warning me-2"
+                      (click)="editTask(task)">
+                Edit
+              </button>
+
+              <button class="btn btn-sm btn-danger"
+                      (click)="deleteTask(task.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <!-- Empty State -->
+          <tr *ngIf="filteredTasks.length === 0">
+            <td colspan="6" class="text-center text-muted py-3">
+              No tasks found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Task Form Card -->
+  <div class="card mt-4 shadow">
+    <div class="card-header bg-primary text-white">
+      {{ isEditMode ? 'Edit Task' : 'Add New Task' }}
     </div>
 
+    <div class="card-body">
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-control"
+                 [(ngModel)]="selectedTask.title">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Assigned To</label>
+          <input type="text" class="form-control"
+                 [(ngModel)]="selectedTask.assignedTo">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Status</label>
+          <select class="form-control"
+                  [(ngModel)]="selectedTask.status">
+            <option>Pending</option>
+            <option>Completed</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Priority</label>
+          <select class="form-control"
+                  [(ngModel)]="selectedTask.priority">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Due Date</label>
+          <input type="date" class="form-control"
+                 [(ngModel)]="selectedTask.dueDate">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Description</label>
+          <textarea class="form-control"
+                    rows="3"
+                    [(ngModel)]="selectedTask.description"></textarea>
+        </div>
+
+        <div class="col-12 text-end">
+          <button class="btn btn-success me-2"
+                  (click)="saveTask()">
+            {{ isEditMode ? 'Update Task' : 'Save Task' }}
+          </button>
+
+          <button class="btn btn-secondary"
+                  (click)="cancel()">
+            Cancel
+          </button>
+        </div>
+
+      </div>
+    </div>
   </div>
+
 </div>
