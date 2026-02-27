@@ -1,1 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+
+
+
+body {
+  background: #f4f6f9;
+}
+
+.card {
+  border-radius: 15px;
+}
+
+h2 {
+  font-weight: bold;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+
+
+
+
+
+

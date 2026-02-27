@@ -1,0 +1,46 @@
+<div class="container mt-4">
+  <div class="card shadow-lg p-4">
+    <h2 class="text-center text-primary mb-4">Add New Task</h2>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Title -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">Task Title</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          formControlName="title" 
+          placeholder="Enter task title">
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">Description</label>
+        <textarea 
+          class="form-control" 
+          formControlName="description" 
+          rows="3"
+          placeholder="Enter task description">
+        </textarea>
+      </div>
+
+      <!-- Status -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">Status</label>
+        <select class="form-select" formControlName="status" title="Task Status">
+          <option value="">Select Status</option>
+          <option value="Pending">Pending</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+
+      <!-- Button -->
+      <div class="text-center">
+        <button class="btn btn-success px-4" type="submit">
+          ➕ Add Task
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="container mt-4">
+  <div class="card shadow-lg p-4">
+    
+    <h2 class="text-center text-primary mb-4">📋 Task List</h2>
+
+    <table class="table table-hover table-bordered text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th class="actions-column">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td>{{ task.id }}</td>
+          <td>{{ task.title }}</td>
+          <td>{{ task.description }}</td>
+
+          <td>
+  <span class="badge bg-secondary">
+    Active
+  </span>
+</td>
+
+          <td>
+          <button class="btn btn-primary btn-sm me-2"
+        (click)="editTask(task.id)">
+  Edit
+</button>
+
+<button class="btn btn-danger btn-sm"
+        (click)="deleteTask(task.id)">
+  Delete
+</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Empty Message -->
+    <div *ngIf="tasks.length === 0" class="text-center text-muted">
+      No tasks available 🚫
+    </div>
+
+  </div>
+</div>
